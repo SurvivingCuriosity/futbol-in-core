@@ -1,7 +1,8 @@
 // recibe Salamanca, Salamanca devuelve Salamanca_Salamanca
 export const encodeCiudad = (ciudad:string) => {
-    const municipio = ciudad.split(",")[0].trim()
-    const provincia = ciudad.split(",")[1].trim()
+    const parts = ciudad.split(",")
+    const provincia = parts.at(-1)!.trim()
+    const municipio = parts.slice(0, -1).join(",").trim()
     return encodeURIComponent(`${municipio}_${provincia}`)
 }
 // recibe Salamanca_Salamanca devuelve Salamanca, Salamanca

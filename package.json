@@ -1,0 +1,73 @@
+{
+  "name": "futbol-in-core",
+  "version": "1.0.53",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist"
+  ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./types": {
+      "import": "./dist/types/index.js",
+      "types": "./dist/types/index.d.ts"
+    },
+    "./enum": {
+      "import": "./dist/enum/index.js",
+      "types": "./dist/enum/index.d.ts"
+    },
+    "./constants": {
+      "import": "./dist/constants/index.js",
+      "types": "./dist/constants/index.d.ts"
+    },
+    "./helpers": {
+      "import": "./dist/helpers/index.js",
+      "types": "./dist/helpers/index.d.ts"
+    },
+    "./schemas": {
+      "import": "./dist/schemas/index.js",
+      "types": "./dist/schemas/index.d.ts"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "types": [
+        "dist/types/*"
+      ],
+      "enum": [
+        "dist/enum/*"
+      ],
+      "constants": [
+        "dist/constants/*"
+      ],
+      "helpers": [
+        "dist/helpers/*"
+      ],
+      "schemas": [
+        "dist/schemas/*"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "prepublishOnly": "pnpm run build",
+    "publish": "npm publish --access public"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "mongoose": "^8.16.3",
+    "typescript": "^5.8.3",
+    "zod": "^4.0.5"
+  }
+}
