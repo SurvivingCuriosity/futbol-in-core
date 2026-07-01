@@ -7,6 +7,7 @@ export enum TipoFutbolin {
     MADERA = "De madera",
     REM = "Rem",
     TECNO = "Tecno",
+    CORDOBA = "Cordoba",
     CUALQUIERA = "Cualquiera",
 }
 
@@ -19,5 +20,6 @@ export const TipoFutbolinNombre: Record<TipoFutbolin, string> = {
     [TipoFutbolin.MADERA]: "De madera",
     [TipoFutbolin.REM]: "Rem",
     [TipoFutbolin.TECNO]: "Tecno",
+    [TipoFutbolin.CORDOBA]: "Cordoba",
     [TipoFutbolin.CUALQUIERA]: "Cualquiera",
-}   
+}
