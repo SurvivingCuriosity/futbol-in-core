@@ -13,16 +13,6 @@ export interface SpotDTO {
   distribucion: DistribucionFutbolin;
   comentarios: string;
   addedByUserId: string;
-  idOperador: string | null;
-  verificado: null | {
-    correcto: boolean;
-    idUser: string;
-    fechaVerificacion: Date;
-  };
-  votes: {
-    up: string[];
-    down: string[];
-  };
   incidencias: Incidencia[];
   createdAt?: Date;
   updatedAt?: Date;
