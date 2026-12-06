@@ -1,3 +1,6 @@
 export * from './User/index.js'
 export * from './Futbolin/index.js'
 export * from './Lugares/index.js'
+export * from './Partida/index.js'
+export * from './Notificaciones/index.js'
+export * from './Moderacion/index.js'

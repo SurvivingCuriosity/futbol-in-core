@@ -1,6 +1,6 @@
 {
   "name": "futbol-in-core",
-  "version": "1.0.55",
+  "version": "1.0.56",
   "description": "",
   "main": "index.js",
   "type": "module",
@@ -58,16 +58,22 @@
     }
   },
   "scripts": {
-    "build": "tsc -p .",
-    "prepublishOnly": "pnpm run build",
-    "publish": "npm publish --access public"
+    "clean": "node --input-type=module -e \"import{rmSync}from'node:fs';rmSync('dist',{recursive:true,force:true});rmSync('tsconfig.tsbuildinfo',{force:true})\"",
+    "build": "pnpm run clean && tsc -p .",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm run test && pnpm run build",
+    "release": "pnpm publish --access public"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
+  "peerDependencies": {
+    "zod": "^4.0.0"
+  },
   "devDependencies": {
     "mongoose": "^8.16.3",
     "typescript": "^5.8.3",
+    "vitest": "^5.1.2",
     "zod": "^4.0.5"
   }
 }

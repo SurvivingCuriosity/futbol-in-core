@@ -1,5 +1,5 @@
-import { UserRole } from "futbol-in-core/enum";
-import { UserDTO } from "../types/User";
+import { UserRole } from "../enum/User/Role.js";
+import type { UserDTO } from "../types/User/UserDTO.js";
 
 
 export const esGod = (u:UserDTO) => {

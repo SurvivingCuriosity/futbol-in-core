@@ -1,8 +1,9 @@
 import { z } from "zod";
 
-export const mongoId = z
-  .string()
-  .regex(/^[0-9a-fA-F]{24}$/, "ObjectId inválido");
+import { mongoId } from "../common.js";
+
+// Se sigue exportando desde aquí por compatibilidad con versiones anteriores
+export { mongoId };
 
 export const crearIncidenciaSchema = z.object({
   texto: z.string().max(1000).optional().default(""),

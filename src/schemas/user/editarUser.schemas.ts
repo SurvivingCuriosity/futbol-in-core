@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { Posicion } from "futbol-in-core/enum";
+import { Posicion } from "../../enum/User/Posicion.js";
 
 export const editarUserBodySchema = z.object({
   nombre: z.string().trim().min(1).max(80).optional().nullable(),

@@ -15,4 +15,5 @@ export interface UserDTO {
   createdAt?: Date;
   posicion: Posicion | undefined | null;
   ciudad: string | undefined | null;
+  partidasJugadas?: number;
 }

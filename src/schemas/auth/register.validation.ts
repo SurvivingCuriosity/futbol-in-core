@@ -27,6 +27,12 @@ export const googleSignInSchema = z.object({
 });
 export type GoogleSignInBody = z.infer<typeof googleSignInSchema>;
 
+/** Inicio de sesión con Apple: token de identidad que devuelve el dispositivo */
+export const appleSignInSchema = z.object({
+  identityToken: z.string().min(10),
+});
+export type AppleSignInBody = z.infer<typeof appleSignInSchema>;
+
 export const setUsernameSchema = z.object({
   username: z.string().min(3).max(20),
 });
