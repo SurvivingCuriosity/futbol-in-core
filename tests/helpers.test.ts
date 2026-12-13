@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { EstadoPartida, EstadoPartidaGuardado } from "../src/enum/index.js";
 import {
+  buildEquiposUrl,
   buildPartidaUrl,
+  buildTorneoUrl,
   getEstadoPartida,
   haversineKm,
   puedeApuntarse,
@@ -106,5 +108,18 @@ describe("buildPartidaUrl", () => {
   it("construye la ruta de detalle y la de chat", () => {
     expect(buildPartidaUrl("abc")).toBe("/partida/abc");
     expect(buildPartidaUrl("abc", true)).toBe("/partida/abc/chat");
+  });
+});
+
+describe("buildTorneoUrl", () => {
+  it("construye la ruta del torneo y, si se indica, la que abre un partido", () => {
+    expect(buildTorneoUrl("abc")).toBe("/torneo/abc");
+    expect(buildTorneoUrl("abc", "m1")).toBe("/torneo/abc?partido=m1");
+  });
+});
+
+describe("buildEquiposUrl", () => {
+  it("lleva a mis equipos, donde se aceptan las invitaciones", () => {
+    expect(buildEquiposUrl()).toBe("/equipos");
   });
 });
